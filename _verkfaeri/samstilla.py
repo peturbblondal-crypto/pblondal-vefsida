@@ -58,7 +58,7 @@ def en404():
     for a, b in zip(I['fotur'], N['fotur']):
         text[a['texti']] = b['texti']
         href['/' + a['slod']] = '/en/' + b['slod']
-    for k in ('valmynd_heiti', 'simavalmynd_heiti', 'thjonusta_heiti', 'hringja', 'kt'):
+    for k in ('valmynd_heiti', 'simavalmynd_heiti', 'thjonusta_heiti', 'hringja', 'vorumerki', 'kt'):
         text[I[k]] = N[k]
     for k, v in I['vidmot'].items():
         text[v] = N['vidmot'][k]
@@ -102,7 +102,8 @@ def sync(path, src):
         '<nav class="mnav" id="mnav" aria-label="%s" hidden>%s\n    <a href="tel:+3547733363">%s</a>\n  </nav>' % (L['simavalmynd_heiti'], m, L['hringja']))
     fi = '<a href="tel:+3547733363">773-3363</a><a href="mailto:petur@pblondal.is">petur@pblondal.is</a>'
     fi += ''.join('<a href="%s%s">%s</a>' % (pre, f['slod'], E(f['texti'])) for f in L['fotur'])
-    fi += '<span>%s</span><span>© 2026 P. Blöndal ehf.</span>' % L['kt']
+    # tveir hlutar svo 404-síðan geti þýtt hvorn fyrir sig; kennitalan brotnar ekki milli lína
+    fi += '<span><span>%s</span> <span style="white-space:nowrap">%s</span></span><span>© 2026 P. Blöndal ehf.</span>' % (L['vorumerki'], L['kt'])
     sub(r'<div class="foot-info">.*?</div>', '<div class="foot-info">%s</div>' % fi)
     ft = ''.join('<a href="%s%s%s/">%s</a>' % (pre, L['thjonusta_mappa'], s['slug'], E(s['stutt'])) for s in L['thjonusta'])
     sub(r'<nav class="foot-links" aria-label="[^"]*">.*?</nav>', '<nav class="foot-links" aria-label="%s">%s</nav>' % (L['thjonusta_heiti'], ft))

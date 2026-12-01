@@ -204,7 +204,7 @@
       return tr('P. Blöndal ehf. – verðhugmynd úr reiknivél','P. Blöndal ehf. – estimate from the price calculator')+'\n'+today()+' · '+location.origin+location.pathname+'#reiknivel\n\n'+
         tr('Verk og forsendur (verð án VSK):','Jobs and assumptions (prices excl. VAT):')+'\n'+est.txt.join('\n')+'\n- '+est.cond+(est.hours?'\n- '+est.hours:'')+'\n\n'+
         totals()+'\n'+tr('Verðbil frá 90% upp í 130% af útreiknuðu verði. Upphæðir með VSK eru námundaðar að næsta þúsundi.','Range from 90% to 130% of the calculated price. Amounts incl. VAT are rounded to the nearest thousand.')+'\n\n'+
-        DISCLAIMER+'\n\n'+tr('P. Blöndal ehf. · kt. 700412-1720 · sími 773-3363 · petur@pblondal.is','P. Blöndal ehf. · company ID 700412-1720 · phone 773-3363 · petur@pblondal.is');
+        DISCLAIMER+'\n\n'+tr('P. Blöndal ehf. · sími 773-3363 · petur@pblondal.is','P. Blöndal ehf. · phone 773-3363 · petur@pblondal.is');
     }
     var tmsg=$('calcToolMsg');
     function toolMsg(s){if(tmsg){tmsg.textContent=s;tmsg.hidden=!s}}
