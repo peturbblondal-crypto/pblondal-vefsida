@@ -156,7 +156,8 @@
     els.forEach(function (b) {
       var m = /^(\d+)(.*)$/.exec(b.textContent.trim()); if (!m) return;
       var to = +m[1], rest = m[2], o = { v: 0 };
-      gsap.to(o, { v: to, duration: 1.6, delay: delay || 0, ease: 'power3.out', onUpdate: function () { b.textContent = Math.round(o.v) + rest; } });
+      b.style.minWidth = b.getBoundingClientRect().width + 'px';   // keep the final number's width while counting (0+ to 10+), so the label beside it stays put
+      gsap.to(o, { v: to, duration: 1.6, delay: delay || 0, ease: 'power3.out', onUpdate: function () { b.textContent = Math.round(o.v) + rest; }, onComplete: function () { b.style.minWidth = ''; } });
     });
   }
 
